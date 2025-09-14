@@ -1,0 +1,24 @@
+/* General */
+body { font-family: 'Segoe UI', sans-serif; background:#f5f6fa; margin:0; }
+header { background:#3498db; color:white; padding:20px; display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; font-size:24px; }
+.btn-new { background:#2ecc71; color:white; padding:10px 15px; border-radius:5px; text-decoration:none; }
+.btn-new:hover { background:#27ae60; }
+.container { max-width:800px; margin:20px auto; padding:10px; }
+
+/* Posts */
+.post { background:white; padding:20px; margin-bottom:20px; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+.post h2 { margin:0 0 10px; color:#333; }
+.post .date { font-size:12px; color:#888; margin-bottom:10px; }
+.post p { color:#555; line-height:1.6; }
+.post img { max-width:100%; margin-top:10px; border-radius:5px; }
+
+/* Form */
+input, textarea, button { width:100%; margin:10px 0; padding:10px; border-radius:5px; border:1px solid #ddd; box-sizing:border-box; }
+button { background:#3498db; color:white; border:none; cursor:pointer; }
+button:hover { background:#2980b9; }
+
+/* Responsive */
+@media(max-width:600px){
+    header { flex-direction:column; gap:10px; text-align:center; }
+}

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Write Post</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+    <h1>Write a New Post</h1>
+    <a href="index.html" class="btn-new">&larr; Back to Blog</a>
+</header>
+<main>
+    <div class="container">
+        <form id="postForm">
+            <input type="text" id="title" placeholder="Post Title" required>
+            <textarea id="content" placeholder="Post Content" rows="6" required></textarea>
+            <input type="file" id="image">
+            <button type="submit">Publish</button>
+        </form>
+    </div>
+</main>
+<script type="module">
+import { db, collection, addDoc, serverTimestamp } from './firebase.js';
+import { supabase } from './supabase.js';
+
+const form = document.getElementById('postForm');
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const title = document.getElementById('title').value;
+    const content = document.getElementById('content').value;
+    const file = document.getElementById('image').files[0];
+    let imagePath = null;
+
+    if(file){
+        // Upload to Supabase
+        const { data, error } = await supabase.storage
+            .from('images')
+            .upload(`images/${Date.now()}_${file.name}`, file);
+
+        if(error) return alert('Image upload failed: ' + error.message);
+
+        imagePath = data.path;
+    }
+
+    await addDoc(collection(db, "posts"), {
+        title,
+        content,
+        imagePath,
+        created_at: serverTimestamp()
+    });
+
+    alert('Post added!');
+    form.reset();
+});
+</script>
+</body>
+</html>
